@@ -94,6 +94,6 @@ PROJECT_BRIEF_north-pole-guest-elf.md   the full pitch and design
 | | Role |
 |---|---|
 | **Shokhabbos Mukhammatov** ([@shokhabbos-mukhammatov](https://github.com/shokhabbos-mukhammatov)) | Idea, design and build |
-| **Grok** (xAI, via Grok Bot) | Tinsel's brain: runs the Nice List, chats with guests, asks the host for approvals |
+| **Grok** (xAI, via Grok Bot · GitHub identity [@cursoragent](https://github.com/cursoragent)) | Tinsel's brain: runs the Nice List, chats with guests, asks the host for approvals |
 
 Built with Grok Bot and 1Password Environments + the 1Password MCP server. 🎄
