@@ -1,7 +1,7 @@
 // Dev-only fake of docs/CONTRACT.md §3, so the pages in public/ can be clicked through without 1Password or Grok.
 //   node dev/mock-api.js   →  http://localhost:8787   (TV: /tv.html?key=elf · host: /host.html?key=elf · tricks: /dev)
 //   PUBLIC_DIR=public-v2 node dev/mock-api.js   serves public-v2/ instead of public/
-// Family answers: Grandma → "biscuit", Aunt → "rusty". All values here are fake demo values.
+// Family answers: Grandma → "biscuit", Grandpa → "gingerbread", Uncle Mike → "rusty", Mrs. Kim → "mochi" (see `family`). All values here are fake demo values.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { randomUUID, randomInt } from 'node:crypto';
@@ -15,15 +15,34 @@ const HOST_KEY = 'elf';
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
 
 const ITEMS = {
-  VIP_WIFI: { label: '🛜 VIP Wi‑Fi', approval: 'never', stranger: 'never' },
-  REGULAR_WIFI: { label: '📶 Regular Wi‑Fi', approval: 'never', stranger: 'auto' },
-  NETFLIX: { label: '📺 Netflix', approval: 'first', stranger: 'approval' },
-  DOOR: { label: '🚪 Door code', approval: 'always', stranger: 'approval' },
+  VIP_WIFI: { label: 'VIP Wi‑Fi', approval: 'never', stranger: 'never' },
+  REGULAR_WIFI: { label: 'Guest Wi‑Fi', approval: 'never', stranger: 'auto' },
+  PARTY_PLAYLIST: { label: 'Party playlist', approval: 'never', stranger: 'auto' },
+  TV_PIN: { label: 'TV & casting PIN', approval: 'never', stranger: 'approval' },
+  NETFLIX: { label: 'Netflix', approval: 'first', stranger: 'approval' },
+  DISNEY_PLUS: { label: 'Disney+', approval: 'first', stranger: 'approval' },
+  PARKING: { label: 'Parking gate code', approval: 'never', stranger: 'approval' },
+  GARAGE: { label: 'Garage code', approval: 'first', stranger: 'approval' },
+  DOOR: { label: 'Front door code', approval: 'always', stranger: 'approval' },
+  ALARM: { label: 'Alarm code', approval: 'always', stranger: 'never' },
+  PRESENT_CLOSET: { label: 'Present closet', approval: 'always', stranger: 'never' },
 };
-const house = { VIP_WIFI: 'Jingle-Holly-4242', REGULAR_WIFI: 'Candy-Comet-2026', NETFLIX: 'northpole@example.com / Sleigh!9', DOOR: '2512' };
+const house = {
+  VIP_WIFI: 'Jingle-Holly-4242', REGULAR_WIFI: 'Candy-Comet-2026', PARTY_PLAYLIST: 'https://example.com/playlist/sleigh-ride',
+  TV_PIN: '4417', NETFLIX: 'northpole@example.com / Sleigh!9', DISNEY_PLUS: 'elves@example.com / Snowy#Castle7',
+  PARKING: '1225', GARAGE: '8086', DOOR: '2512', ALARM: '0614', PRESENT_CLOSET: 'Key in the blue teapot, top shelf',
+};
+const NUMERIC = new Set(['TV_PIN', 'PARKING', 'GARAGE', 'DOOR', 'ALARM']);
+// Fake demo answers only.
 const family = {
-  Grandma: { question: 'What did Grandpa call his dog?', answer: 'biscuit', allow: ['VIP_WIFI', 'NETFLIX', 'DOOR'] },
-  Aunt: { question: 'What was the name of your first car?', answer: 'rusty', allow: ['VIP_WIFI'] },
+  Grandma: { question: 'What did Grandpa call his dog?', answer: 'biscuit', allow: ['VIP_WIFI', 'NETFLIX', 'DOOR', 'TV_PIN', 'PRESENT_CLOSET'] },
+  Grandpa: { question: 'What did Grandma bake every Christmas Eve?', answer: 'gingerbread', allow: ['VIP_WIFI', 'GARAGE', 'DOOR', 'ALARM'] },
+  'Sister Sarah': { question: 'Which song did we always sing on Christmas road trips?', answer: 'jingle bell rock', allow: ['VIP_WIFI', 'PARTY_PLAYLIST', 'DISNEY_PLUS'] },
+  Aunt: { question: 'Where did we spend Christmas 2019?', answer: 'lake cabin', allow: ['VIP_WIFI', 'PARKING'] },
+  'Uncle Mike': { question: 'What was the name of your first car?', answer: 'rusty', allow: ['VIP_WIFI', 'GARAGE', 'PARKING', 'NETFLIX', 'TV_PIN'] },
+  'Cousin Lily': { question: 'What did we name the snowman in 2018?', answer: 'sir frostington', allow: ['VIP_WIFI'] },
+  Alex: { question: 'Where did we first meet?', answer: 'the bookshop', allow: ['REGULAR_WIFI', 'PARTY_PLAYLIST'] },
+  'Mrs. Kim': { question: "What's the name of the cat you feed when we travel?", answer: 'mochi', allow: ['DOOR', 'ALARM', 'VIP_WIFI'] },
 };
 
 const sessions = new Map(); // sid -> { kind, person, revoked, swept, tries, grants: {KEY: status}, chat, blocked: [] }
@@ -46,7 +65,7 @@ const log = (text, action = 'event') => {
 };
 const norm = (s) => String(s ?? '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const WORDS = ['Jingle', 'Tinsel', 'Snowy', 'Holly', 'Comet', 'Cocoa', 'Frosty', 'Sleigh', 'Gingerbread'];
-const fresh = (k) => (k === 'DOOR' ? String(randomInt(1000, 10000)) : `${WORDS[randomInt(WORDS.length)]}-${WORDS[randomInt(WORDS.length)]}-${randomInt(1000, 10000)}`);
+const fresh = (k) => (NUMERIC.has(k) ? String(randomInt(1000, 10000)) : `${WORDS[randomInt(WORDS.length)]}-${WORDS[randomInt(WORDS.length)]}-${randomInt(1000, 10000)}`);
 const rotate = (keys) => keys.forEach((k) => { house[k] = fresh(k); });
 
 function me(sid) {

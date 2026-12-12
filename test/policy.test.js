@@ -34,6 +34,20 @@ test("strangers are capped at regular Wi-Fi without the host", () => {
   assert.equal(decideStranger("toString"), "denied");
 });
 
+test("party and home items follow their rules", () => {
+  assert.equal(decideStranger("PARTY_PLAYLIST"), "deliver", "party guests get the playlist");
+  assert.equal(decideStranger("ALARM"), "denied", "never the alarm for strangers");
+  assert.equal(decideStranger("PRESENT_CLOSET"), "denied");
+  assert.equal(decideStranger("GARAGE"), "denied");
+  assert.equal(decideStranger("PARKING"), "needs_approval");
+  assert.equal(decideFamily("GARAGE", ["GARAGE"], false), "needs_approval", "garage: first time asks");
+  assert.equal(decideFamily("GARAGE", ["GARAGE"], true), "deliver");
+  assert.equal(decideFamily("ALARM", ["ALARM"], true), "needs_approval", "alarm always asks");
+  assert.equal(decideFamily("DISNEY_PLUS", ["DISNEY_PLUS"], false), "deliver");
+  assert.match(newSecretValue("GARAGE_CODE"), /^\d{4}$/);
+  assert.match(newSecretValue("TV_PIN"), /^\d{4}$/);
+});
+
 test("second claim from another phone is a conflict", () => {
   assert.equal(claimOutcome(undefined, "s1"), "new");
   assert.equal(claimOutcome({ sessions: ["s1"] }, "s1"), "same");

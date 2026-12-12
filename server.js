@@ -24,29 +24,31 @@ let houseEnvId = null;
 let houseCache = { at: 0, values: {} };
 let stockingCache = { at: 0, list: [] };
 
-// Caches are refreshed in the background every 15 s (see start), so guests rarely wait on 1Password.
+// Caches are refreshed in the background every 60 s (see start), so guests rarely wait on 1Password.
 async function house() {
-  if (Date.now() - houseCache.at < 60_000) return houseCache.values;
+  if (Date.now() - houseCache.at < 120_000) return houseCache.values;
   houseCache = { at: Date.now(), values: houseEnvId ? await op.getAllSecrets(houseEnvId) : {} };
   return houseCache.values;
 }
 
 /** Family stockings from 1Password: names, questions, tiers, allowed items. Never the ANSWER. */
 async function stockings(force = false) {
-  if (!force && Date.now() - stockingCache.at < 60_000) return stockingCache.list;
+  if (!force && Date.now() - stockingCache.at < 120_000) return stockingCache.list;
   const envs = (await op.listEnvironments()).filter((e) => e.name.startsWith(STOCKING_PREFIX));
-  const list = await Promise.all(envs.map(async (env) => {
+  // One at a time: many parallel `op` calls overwhelm the 1Password desktop app's CLI connection.
+  const list = [];
+  for (const env of envs) {
     const rows = await op.listSecretsPublic(env.id);
     const pub = Object.fromEntries(rows.filter((r) => !r.concealed).map((r) => [r.name, r.value]));
-    return {
+    list.push({
       person: env.name.slice(STOCKING_PREFIX.length).trim(),
       envId: env.id,
       question: pub.QUESTION ?? "",
       tier: pub.TIER ?? "family",
       allowed: allowedItemsFromSecretNames(rows.map((r) => r.name)),
       hasAnswer: rows.some((r) => r.name === "ANSWER"),
-    };
-  }));
+    });
+  }
   stockingCache = { at: Date.now(), list };
   return list;
 }
@@ -523,7 +525,7 @@ const accountId = await op.getAccountId();
 houseEnvId = (await op.findEnv(HOUSE_ENV))?.id;
 if (!houseEnvId) console.warn(`[server] 1Password Environment "${HOUSE_ENV}" not found. Create it first.`);
 await refreshCaches();
-setInterval(refreshCaches, 15_000).unref();
+setInterval(refreshCaches, 60_000).unref();
 try {
   const { createMcpGateway } = await import("./lib/mcp-gateway.js");
   gateway = createMcpGateway({

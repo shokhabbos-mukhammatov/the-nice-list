@@ -3,3 +3,4 @@ data/
 .env
 *.log
 public-v2/
+*.local.json
