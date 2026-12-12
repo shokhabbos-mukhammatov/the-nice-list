@@ -1,0 +1,18 @@
+{
+  "name": "the-nice-list",
+  "version": "0.1.0",
+  "description": "Tinsel the elf hands out holiday secrets via Grok Bot and the 1Password MCP, without the AI ever seeing a password.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}

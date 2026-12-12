@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b3a2c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Nice List">
+  <meta name="referrer" content="no-referrer">
+  <title>The Nice List 🎄</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="ui.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <!-- Tinsel, the strict-but-sweet librarian elf -->
+  <svg class="sr-only" aria-hidden="true" focusable="false">
+    <symbol id="tinsel" viewBox="0 0 120 150">
+      <path d="M26 150c0-24 14-36 34-36s34 12 34 36z" fill="#b3122e"/>
+      <path d="M44 120l8 9 8-9 8 9 8-9" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="60" cy="140" r="3.5" fill="#e3a92b"/>
+      <path d="M31 82 6 66l23 29z" fill="#f4c19d"/>
+      <path d="M89 82 114 66 91 95z" fill="#f4c19d"/>
+      <circle cx="60" cy="84" r="32" fill="#fbd6b8"/>
+      <path d="M29 80c3-16 17-23 31-23s28 7 31 23c-9-8-19-11-31-11s-22 3-31 11z" fill="#9a4a24"/>
+      <path d="M24 62C30 30 52 6 96 8 84 22 88 42 98 62z" fill="#1b6a44"/>
+      <rect x="18" y="54" width="84" height="15" rx="7.5" fill="#fffaf0"/>
+      <circle cx="97" cy="9" r="7" fill="#e3a92b"/>
+      <g fill="#ffffff" fill-opacity=".35" stroke="#4a3426" stroke-width="3">
+        <circle cx="47" cy="87" r="10"/><circle cx="73" cy="87" r="10"/>
+      </g>
+      <path d="M57 86h6" stroke="#4a3426" stroke-width="3"/>
+      <circle cx="47" cy="88" r="3" fill="#2a1c12"/><circle cx="73" cy="88" r="3" fill="#2a1c12"/>
+      <circle cx="37" cy="101" r="6" fill="#f08c8c" fill-opacity=".55"/><circle cx="83" cy="101" r="6" fill="#f08c8c" fill-opacity=".55"/>
+      <path d="M51 105q9 8 18 0" fill="none" stroke="#8b3a2b" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <template id="tpl-checking">
+    <div class="checking" role="status">
+      <svg class="tinsel mini" viewBox="0 0 120 150" aria-hidden="true"><use href="#tinsel"/></svg>
+      <div class="scroll" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p>Checking the list… twice</p>
+    </div>
+  </template>
+
+  <main class="card" id="app">
+    <section data-view="loading">
+      <svg class="tinsel bob" viewBox="0 0 120 150" aria-hidden="true"><use href="#tinsel"/></svg>
+      <p class="note" role="status">Opening the North Pole…</p>
+    </section>
+
+    <section data-view="welcome" hidden>
+      <svg class="tinsel bob" viewBox="0 0 120 150" role="img" aria-label="Tinsel the elf, in green hat and round glasses"><use href="#tinsel"/></svg>
+      <h1 tabindex="-1">Welcome to the North Pole 🎄</h1>
+      <p class="speech">I'm <strong>Tinsel</strong>, keeper of the Nice List. Name, please! I'll check it… twice.</p>
+      <div class="stack">
+        <button type="button" class="btn red big" data-go="family">I'm family 🎁</button>
+        <button type="button" class="btn green big" data-go="guest">I'm a guest ❄️</button>
+      </div>
+    </section>
+
+    <section data-view="family" hidden>
+      <svg class="tinsel small" viewBox="0 0 120 150" aria-hidden="true"><use href="#tinsel"/></svg>
+      <h2 tabindex="-1">Who are you? 📜</h2>
+      <p>Tap your name on the Nice List.</p>
+      <div id="people" class="stack"></div>
+      <button type="button" class="link" data-go="welcome">← Back to the door</button>
+    </section>
+
+    <section data-view="question" hidden>
+      <svg class="tinsel small" viewBox="0 0 120 150" aria-hidden="true"><use href="#tinsel"/></svg>
+      <h2 tabindex="-1">Hello, <span id="q-name"></span>!</h2>
+      <form id="answer-form" autocomplete="off">
+        <label for="answer" id="q-text"></label>
+        <input id="answer" name="answer" type="text" required maxlength="200" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="q-msg">
+        <p id="q-msg" class="msg" role="status" aria-live="polite"></p>
+        <button type="submit" class="btn red big">Check the list ✔</button>
+      </form>
+      <button type="button" class="link" data-go="family">← That's not me</button>
+    </section>
+
+    <section data-view="claimed" hidden>
+      <svg class="tinsel small" viewBox="0 0 120 150" aria-hidden="true"><use href="#tinsel"/></svg>
+      <h2 tabindex="-1"><span id="c-name"></span> already has their stocking 🧦</h2>
+      <p>Someone already opened it on another phone. If that wasn't you, tell me and I'll ask the host.</p>
+      <div id="contest-area"><button type="button" id="contest" class="btn red big">That wasn't me!</button></div>
+      <button type="button" class="link" data-go="welcome">← Back to the door</button>
+    </section>
+
+    <section data-view="locked" hidden>
+      <p class="big-emoji" aria-hidden="true">🔒</p>
+      <h2 tabindex="-1">That's too many guesses</h2>
+      <p>Tinsel has closed her book on that name for now. Please find the host; they can sort it out in a jiffy.</p>
+      <button type="button" class="link" data-go="welcome">← Back to the door</button>
+    </section>
+
+    <section data-view="stocking" hidden>
+      <div class="stocking swing">
+        <svg viewBox="0 0 200 260" aria-hidden="true">
+          <path d="M42 56h112v104c0 12 6 20 18 26 26 13 26 50-4 56-14 3-30 0-48-4l-40-9C44 222 42 200 42 180z" fill="#b3122e"/>
+          <path d="M42 96h112M42 132h112" stroke="#fff" stroke-width="8" stroke-dasharray="14 10" stroke-opacity=".85"/>
+          <path d="M160 182c30 10 36 52 8 60-10 2-20 1-30-1 6-20 14-40 22-59z" fill="#1b6a44"/>
+          <path d="M42 180c0 20 2 42 38 49l4-30c-20-2-34-10-42-19z" fill="#1b6a44"/>
+          <rect x="30" y="8" width="136" height="54" rx="16" fill="#fffaf0" stroke="#e6d5b8" stroke-width="3"/>
+        </svg>
+        <h2 class="stocking-name" tabindex="-1"><span id="s-name"></span><span class="sr-only">'s stocking</span></h2>
+      </div>
+      <div id="alerts"></div>
+      <div id="tip" class="tip" hidden>
+        <p>🔖 <strong>Add to your home screen</strong> so your stocking is one tap away. (Share → Add to Home Screen)</p>
+        <button type="button" id="tip-ok" class="btn gold small">Got it</button>
+      </div>
+      <ul id="items" class="ornaments" aria-label="Your stocking"></ul>
+    </section>
+
+    <section data-view="guest" hidden>
+      <svg class="tinsel small bob" viewBox="0 0 120 150" aria-hidden="true"><use href="#tinsel"/></svg>
+      <h2 tabindex="-1">Hello, traveller! ❄️</h2>
+      <p class="speech">Name, please. Tell me who you are and what you need, and I'll check the host's list.</p>
+      <form id="guest-form">
+        <label for="guest-name">What should I call you? <span class="note">(optional)</span></label>
+        <input id="guest-name" maxlength="40" autocomplete="given-name">
+        <button type="submit" class="btn green big">Say hello to Tinsel 👋</button>
+      </form>
+      <button type="button" class="link" data-go="welcome">← Back to the door</button>
+    </section>
+
+    <section data-view="chat" hidden>
+      <svg class="tinsel small" viewBox="0 0 120 150" aria-hidden="true"><use href="#tinsel"/></svg>
+      <h2 tabindex="-1">Chat with Tinsel 🧝</h2>
+      <p class="note">Tell Tinsel why you're here, like "I'm fixing the sink, may I have the Wi‑Fi?"</p>
+      <ul id="guest-items" class="ornaments" aria-label="Your gifts"></ul>
+      <ol id="chat" class="chat" role="log" aria-live="polite" aria-label="Conversation with Tinsel"></ol>
+      <div id="chat-wait"></div>
+      <form id="chat-form" class="chat-form">
+        <label for="chat-text" class="sr-only">Message to Tinsel</label>
+        <input id="chat-text" maxlength="500" autocomplete="off" required placeholder="Write to Tinsel…">
+        <button type="submit" class="btn green small">Send</button>
+      </form>
+    </section>
+
+    <section data-view="revoked" hidden>
+      <p class="big-emoji" aria-hidden="true">🎄</p>
+      <h1 tabindex="-1">Access revoked</h1>
+      <p>The host has taken this phone off the Nice List. If you think that's a mistake, please find the host in person.</p>
+    </section>
+
+    <section data-view="swept" hidden>
+      <svg class="tinsel bob" viewBox="0 0 120 150" aria-hidden="true"><use href="#tinsel"/></svg>
+      <h1 tabindex="-1">See you next Christmas 🎄</h1>
+      <p>Tinsel has packed away every stocking and changed every password. Thank you for visiting the North Pole!</p>
+    </section>
+
+    <noscript><p>Tinsel needs JavaScript turned on to open the Nice List.</p></noscript>
+  </main>
+
+  <div id="wait" class="wait" hidden>
+    <div class="bubble checking" role="status" aria-live="polite">
+      <svg class="tinsel mini" viewBox="0 0 120 150" aria-hidden="true"><use href="#tinsel"/></svg>
+      <div class="scroll" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p id="wait-text">Checking the list… twice</p>
+    </div>
+  </div>
+  <p id="toast" class="toast" role="status" aria-live="polite"></p>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Host's Workshop 🎅</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%85%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="ui.js" defer></script>
+  <script src="host.js" defer></script>
+</head>
+<body class="host">
+  <div class="snow" aria-hidden="true"></div>
+  <main class="card wide">
+    <h1>🎅 The Host's Workshop</h1>
+    <p id="host-msg" class="msg" role="status" aria-live="polite"></p>
+
+    <section aria-labelledby="pending-h">
+      <h2 id="pending-h">🔔 Waiting for you</h2>
+      <ul id="pending" class="ornaments"></ul>
+    </section>
+
+    <section aria-labelledby="sweep-h">
+      <h2 id="sweep-h">🧹 Boxing Day</h2>
+      <p>Change every password, empty every stocking, and wave everyone goodbye until next Christmas.</p>
+      <button type="button" id="sweep" class="btn red big">🧹 Boxing Day sweep</button>
+    </section>
+
+    <section aria-labelledby="audit-h">
+      <h2 id="audit-h">📜 Tinsel's logbook</h2>
+      <ol id="audit" class="audit"></ol>
+    </section>
+  </main>
+
+  <dialog id="confirm" aria-labelledby="confirm-h" aria-describedby="confirm-p">
+    <h2 id="confirm-h">Sweep the whole house?</h2>
+    <p id="confirm-p">Every password changes, every stocking is emptied, and every guest sees “See you next Christmas 🎄”. This can't be undone.</p>
+    <form method="dialog" class="row">
+      <button value="cancel" class="btn ghost" autofocus>Not yet</button>
+      <button value="sweep" class="btn red">Yes, sweep! 🧹</button>
+    </form>
+  </dialog>
+  <p id="toast" class="toast" role="status" aria-live="polite"></p>
+</body>
+</html>

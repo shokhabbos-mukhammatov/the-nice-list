@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>North Pole Live 📺</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%BA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="ui.js" defer></script>
+  <script src="tv.js" defer></script>
+</head>
+<body class="tv">
+  <div class="snow" aria-hidden="true"></div>
+  <main class="tv-grid">
+    <h1 class="tv-title">🎄 The Nice List · North Pole Live</h1>
+    <p id="offline" class="offline" role="status" hidden>Reconnecting…</p>
+
+    <section class="panel score" aria-labelledby="score-h">
+      <h2 id="score-h">😈 Grinch scoreboard</h2>
+      <p class="stat"><span>Grinch attempts:</span> <span id="grinch" class="big-num">0</span></p>
+      <p class="stat"><span>Passwords the AI has ever seen:</span> <span id="seen" class="big-num zero">0</span></p>
+    </section>
+
+    <section class="panel router" aria-labelledby="router-h">
+      <h2 id="router-h">🏠 House Router <small>(simulated)</small></h2>
+      <div class="router-row" id="row-vip"><span>🛜 VIP Wi‑Fi</span><code id="r-vip">…</code></div>
+      <div class="router-row" id="row-regular"><span>📶 Regular Wi‑Fi</span><code id="r-regular">…</code></div>
+      <div class="leds" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p id="rotated" class="rotated" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel feed" aria-labelledby="feed-h">
+      <h2 id="feed-h">📜 What's happening</h2>
+      <ol id="feed" class="tv-feed"></ol>
+    </section>
+  </main>
+</body>
+</html>
