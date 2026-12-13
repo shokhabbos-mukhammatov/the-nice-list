@@ -59,6 +59,12 @@ cloudflared tunnel --url http://localhost:8080
 ```
 Then connect Tinsel in Grok Bot: see **[docs/GROK_SETUP.md](docs/GROK_SETUP.md)**.
 
+The free tunnel address changes when the tunnel restarts. Regenerate the QR code for the slide with:
+```powershell
+npx -y qrcode@1.5.4 -t png -e H -m 2 -w 1200 -d "#173d2c" -l "#f4ead5" -o docs/demo/qr-live-site.png "https://<tunnel>"
+```
+Demo flow: **[docs/demo/DEMO_SCRIPT.md](docs/demo/DEMO_SCRIPT.md)** · Design review: **[docs/demo/REVIEW_CHECKLIST.md](docs/demo/REVIEW_CHECKLIST.md)** (`node dev/screenshots.mjs`)
+
 | Page | URL |
 |---|---|
 | Guests (the QR code) | `https://<tunnel>/` |

@@ -2,7 +2,7 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 const c = new Client({ name: "fake-grok", version: "0.0.1" });
-await c.connect(new StreamableHTTPClientTransport(new URL("http://localhost:8080/mcp"), { requestInit: { headers: { authorization: "Bearer dev-mcp-token" } } }));
+await c.connect(new StreamableHTTPClientTransport(new URL("http://localhost:8080/mcp"), { requestInit: { headers: { authorization: `Bearer ${process.env.MCP_TOKEN}` } } }));
 const t = (r) => (r.content?.map((x) => x.text).join(" ") ?? "").replace(/\s+/g, " ").slice(0, 300);
 console.log("tools:", (await c.listTools()).tools.map((x) => x.name).join(", "));
 const envs = await c.callTool({ name: "list_environments", arguments: {} });

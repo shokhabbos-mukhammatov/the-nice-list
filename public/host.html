@@ -5,43 +5,122 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
-  <title>Host's Workshop 🎅</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%85%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
-  <script src="ui.js" defer></script>
+  <meta name="theme-color" content="#140d09">
+  <title>Santa’s Workshop Ledger · The Nice List</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='4.5' r='3' fill='none' stroke='%23f2c230' stroke-width='2'/%3E%3Crect x='25' y='7' width='14' height='9' rx='2' fill='%23f2c230'/%3E%3Ccircle cx='32' cy='38' r='24' fill='%23b3262d'/%3E%3Cpath d='M9 33q23 9 46 0M9 44q23 9 46 0' stroke='%23f2c230' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Courier+Prime:wght@400;700&family=IM+Fell+English:ital@0;1&family=La+Belle+Aurore&display=swap">
+  <link rel="stylesheet" href="host.css">
   <script src="host.js" defer></script>
 </head>
-<body class="host">
-  <div class="snow" aria-hidden="true"></div>
-  <main class="card wide">
-    <h1>🎅 The Host's Workshop</h1>
-    <p id="host-msg" class="msg" role="status" aria-live="polite"></p>
+<body>
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="wax" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#d9474e"/><stop offset=".6" stop-color="#b3262d"/><stop offset="1" stop-color="#6e1418"/></radialGradient>
+      <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d77a"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#7d5a1c"/></linearGradient>
+      <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff4c2"/><stop offset=".4" stop-color="#ffc14a"/><stop offset=".8" stop-color="#ff6a1f"/><stop offset="1" stop-color="#b3262d" stop-opacity="0"/></linearGradient>
+      <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset=".5" stop-color="#ffb347" stop-opacity=".2"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-broom" viewBox="0 0 24 24"><path d="M18 2.5l-6.5 9.5M7.5 10.5l6.5 4.5-2.5 6.5c-3.5 0-6.5-1.5-8.5-3.5zM6 15l2.5 4M9.5 13.5l1.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
 
-    <section aria-labelledby="pending-h">
-      <h2 id="pending-h">🔔 Waiting for you</h2>
-      <ul id="pending" class="ornaments"></ul>
-    </section>
+  <div class="desk">
+    <article class="book" aria-labelledby="book-title">
+      <div class="ribbon" aria-hidden="true"></div>
+      <div class="spread">
+        <div class="page page-left">
+          <header class="masthead">
+            <svg class="seal" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M32 3c5 0 6 3 10 4s7-1 10 3 1 7 3 10 5 5 5 12-3 8-5 11 0 7-3 10-6 1-10 3-5 5-10 5-6-3-10-5-7 0-10-3-1-7-3-10-5-4-5-11 3-9 5-12-1-7 3-10 6-2 10-3 5-4 10-4z" fill="url(#wax)"/>
+              <circle cx="32" cy="32" r="18" fill="none" stroke="#7d1a1f" stroke-width="2"/>
+              <path d="M32 18l3.6 7.6 8.4.9-6.3 5.7 1.7 8.3L32 36.4l-7.4 4.1 1.7-8.3-6.3-5.7 8.4-.9z" fill="#f2c230" stroke="#8a6420" stroke-width="1"/>
+              <path d="M18 16c4-4 9-6 14-6" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <p class="kicker">The Nice List · host’s book</p>
+              <h1 id="book-title">Santa’s Workshop Ledger</h1>
+              <p class="dateline" id="dateline"></p>
+            </div>
+          </header>
 
-    <section aria-labelledby="sweep-h">
-      <h2 id="sweep-h">🧹 Boxing Day</h2>
-      <p>Change every password, empty every stocking, and wave everyone goodbye until next Christmas.</p>
-      <button type="button" id="sweep" class="btn red big">🧹 Boxing Day sweep</button>
-    </section>
+          <div id="host-msg" class="pinned" role="status" aria-live="polite" hidden></div>
 
-    <section aria-labelledby="audit-h">
-      <h2 id="audit-h">📜 Tinsel's logbook</h2>
-      <ol id="audit" class="audit"></ol>
-    </section>
-  </main>
+          <section class="needs-key" aria-labelledby="pending-h">
+            <h2 id="pending-h" tabindex="-1">Awaiting your signature <span class="count" id="pending-count" hidden></span></h2>
+            <ol id="pending" class="entries"></ol>
+            <div id="quiet" class="quiet" hidden>
+              <svg class="candle" viewBox="0 0 120 150" aria-hidden="true">
+                <ellipse class="candle-glow" cx="60" cy="40" rx="56" ry="56" fill="url(#glow)"/>
+                <rect x="47" y="58" width="26" height="70" rx="3" fill="#f4ead5" stroke="#c9b48a"/>
+                <path d="M47 64q5 8 3 18 4-8 7-4" fill="#f4ead5" stroke="#c9b48a"/>
+                <rect x="49" y="60" width="7" height="66" fill="#fff" opacity=".5"/>
+                <path d="M60 58v-7" stroke="#2a1d10" stroke-width="2" stroke-linecap="round"/>
+                <path class="flame" d="M60 22c-8 12-9 21 0 29 9-8 8-17 0-29z" fill="url(#flame)"/>
+                <path d="M22 130h76l-6 10H28z" fill="url(#brass)"/>
+                <path d="M92 134c10 0 14-8 10-13" fill="none" stroke="#b8862e" stroke-width="4" stroke-linecap="round"/>
+                <path d="M26 128c-6-8 2-16 10-12-2 6-4 10-10 12zM34 130c2-10 12-10 14-4-4 4-8 6-14 4z" fill="#1f4d36"/>
+                <circle cx="31" cy="129" r="3" fill="#b3262d"/><circle cx="36" cy="131" r="3" fill="#c3343b"/>
+              </svg>
+              <p class="quiet-line">All quiet at the North Pole.</p>
+              <p class="quiet-hand">Nothing needs your signature. Put the kettle on.</p>
+            </div>
+          </section>
+        </div>
 
-  <dialog id="confirm" aria-labelledby="confirm-h" aria-describedby="confirm-p">
-    <h2 id="confirm-h">Sweep the whole house?</h2>
-    <p id="confirm-p">Every password changes, every stocking is emptied, and every guest sees “See you next Christmas 🎄”. This can't be undone.</p>
-    <form method="dialog" class="row">
-      <button value="cancel" class="btn ghost" autofocus>Not yet</button>
-      <button value="sweep" class="btn red">Yes, sweep! 🧹</button>
+        <div class="page page-right">
+          <section class="sweep-card needs-key" aria-labelledby="sweep-h">
+            <svg class="broom" viewBox="0 0 90 110" aria-hidden="true">
+              <path d="M70 4L40 62" stroke="#7a4a2a" stroke-width="7" stroke-linecap="round"/>
+              <path d="M70 4L40 62" stroke="#a66a3e" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M28 56l22 12-10 36c-12 2-26-4-34-12z" fill="#d9a441"/>
+              <path d="M12 88l12-22M20 94l12-24M29 99l10-27M37 102l8-28" stroke="#9c7426" stroke-width="1.6"/>
+              <path d="M28 56l22 12-3 9-22-12z" fill="#b3262d"/>
+              <path d="M50 68c8-6 14-2 12 4s-10 2-12-4zM50 68c-2-10 4-14 8-10s-2 10-8 10z" fill="#b3262d" stroke="#6e1418" stroke-width="1"/>
+            </svg>
+            <h2 id="sweep-h">Boxing Day sweep</h2>
+            <p>Change every password, empty every stocking, and wave every guest goodbye until next Christmas.</p>
+            <button type="button" id="sweep" class="btn btn-sweep"><svg aria-hidden="true"><use href="#i-broom"/></svg>Sweep the house</button>
+          </section>
+
+          <section class="needs-key" aria-labelledby="audit-h">
+            <h2 id="audit-h">Tinsel’s logbook</h2>
+            <table class="audit">
+              <colgroup><col class="c-time"><col class="c-actor"><col class="c-action"><col></colgroup>
+              <thead><tr><th scope="col">Time</th><th scope="col">Who</th><th scope="col">What</th><th scope="col">Detail</th></tr></thead>
+              <tbody id="audit"></tbody>
+            </table>
+            <p class="log-empty" id="audit-empty" hidden>No entries yet. The ink is still wet.</p>
+          </section>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <dialog id="confirm" class="telegram" aria-labelledby="tg-h" aria-describedby="tg-body">
+    <form method="dialog">
+      <header class="tg-head">
+        <p class="tg-co">North Pole Telegraph Company</p>
+        <h2 id="tg-h">Telegram</h2>
+        <p class="tg-meta"><span>Urgent</span><span>To: the host</span><span>From: Tinsel</span></p>
+      </header>
+      <div id="tg-body" class="tg-body">
+        <p class="strip">Sweep the whole house query stop</p>
+        <p class="strip">Every password changes stop</p>
+        <p class="strip">Every stocking is emptied stop</p>
+        <p class="strip">Every guest sees see you next Christmas stop</p>
+        <p class="strip warn">This cannot be undone stop</p>
+      </div>
+      <div class="tg-actions">
+        <button value="cancel" class="btn btn-ghost" autofocus>Not yet</button>
+        <button value="sweep" class="btn btn-deny">Yes, sweep it</button>
+      </div>
     </form>
   </dialog>
+
+  <p id="announce" class="sr" aria-live="polite"></p>
   <p id="toast" class="toast" role="status" aria-live="polite"></p>
 </body>
 </html>
